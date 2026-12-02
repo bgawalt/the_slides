@@ -26,16 +26,16 @@ $ pip install requests
 ```
 
 Here's what the virtualenv I have on my laptop looks like overall
-(Nov 23, 2023):
+(Dec 1, 2026):
 
 ```
 $ pip freeze
-certifi==2023.11.17
-charset-normalizer==3.3.2
-idna==3.5
-Pillow==10.1.0
-requests==2.31.0
-urllib3==2.1.0
+certifi==2026.2.25
+charset-normalizer==3.4.7
+idna==3.11
+pillow==13.0.0
+requests==2.34.2
+urllib3==2.6.3
 ```
 
 Additionally, in my Windows-Subsystem-for-Linux, I had to install Tkinter to
