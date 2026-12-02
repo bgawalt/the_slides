@@ -57,7 +57,8 @@ COLLECTION_URLS = {
     "Military Airlift Command": "https://archive.org/details/75-14",
     "MATHER NAV TRAINING S--1124 Bx 1 of 2": "https://archive.org/details/13_20241113_202411",
     "Untitled Slide Box 2": "https://archive.org/details/42-v-0073-42",
-    "SOVIET MILITARY CAPABILITIES S-100-18-85 BOX 2 OF 2": "https://archive.org/details/5-100-18-85-54"
+    "SOVIET MILITARY CAPABILITIES S-100-18-85 BOX 2 OF 2": "https://archive.org/details/5-100-18-85-54",
+    "Untitled Slide Box 3": "https://archive.org/details/40_20260930_20260930_2321",
 }
 
 
