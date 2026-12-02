@@ -2,6 +2,7 @@
 img/raw/*
 # Login creds:
 *.secret
+*.secret.json
 __pycache__
 .vscode
 *_test.db3

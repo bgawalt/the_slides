@@ -2,7 +2,7 @@
 
 Usage:
 
-  $ python post_image.py credfile.secret slides_input.db3
+  $ python post_image.py credfile.secret.json slides_input.db3
 
 See README for description of the credentials file and the table expected
 in the SQLite file.
@@ -15,7 +15,7 @@ import pathlib
 import sys
 import sqlite3
 
-import bsky_lib
+import bgsky_202612
 
 
 _SELECT_SLIDE_QUERY = """
@@ -116,27 +116,22 @@ class Slide:
         )
 
 
-def post_image(slide: Slide, db_hash: str, login: bsky_lib.BSkyLogin):
+def post_image(slide: Slide, db_hash: str, login: bgsky_202612.Credentials):
     collection_url = COLLECTION_URLS.get(
-        slide.collection, "https://www.sambiddle.com/35mm-scans")
-    builder = bsky_lib.BSkyMessageBuilder()
-    builder.add_segment(
-        bsky_lib.PlainTextSegment(
-            f'"{slide.collection}," slide {slide.rank} of '
-            + f'{slide.collection_size} ['
-        )
+      slide.collection, "https://www.sambiddle.com/35mm-scans")
+    builder = bgsky_202612.PostBuilder(login)
+    builder.add_text(
+      f'"{slide.collection}," slide {slide.rank} of {slide.collection_size} ['
     )
-    builder.add_segment(
-        bsky_lib.HyperlinkSegment(text="archive", url=collection_url)
+    builder.add_link(link_text="archive", url=collection_url)
+    builder.add_text("]")
+    builder.add_image(
+      img=slide.jpeg,
+      width=slide.width,
+      height=slide.height,
+      alt_text=(slide.alt_text + f" db:{db_hash}")
     )
-    builder.add_segment(bsky_lib.PlainTextSegment("]"))
-    builder.add_jpeg(
-        slide.jpeg,
-        width=slide.width,
-        height=slide.height,
-        alt_text=(slide.alt_text + f" db:{db_hash}")
-      )
-    builder.post(login)
+    builder.post()
 
 
 def db_hashcode(db_filename: str) -> str:
@@ -148,8 +143,8 @@ def db_hashcode(db_filename: str) -> str:
 
 
 def main():
-    credfile = pathlib.Path(sys.argv[1])
-    login = bsky_lib.BSkyLogin.from_file(credfile)
+    credfile = sys.argv[1]
+    login = bgsky_202612.Credentials.from_jsonfile(credfile)
 
     db_filename = sys.argv[2]
     db_hash = db_hashcode(db_filename)
