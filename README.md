@@ -2,10 +2,8 @@
 
 Sam Biddle has collected, scanned, and curated a large number of slides.
 "The slides appear to be 1970s/1980s informational or training images from the
-United States Air Force, NORAD, Navy, and beyond." You can visit Sam's site
-dedicated to these slides at
-[sambiddle.com](https://www.sambiddle.com/35mm-scans), and download the slides
-themselves via his account at
+United States Air Force, NORAD, Navy, and beyond."  You can download Sam's 
+original slide scans at
 [the Internet Archive](https://archive.org/details/@sambiddle).
 
 This Python suite posts The Slides to Bluesky, four times a day, at the account

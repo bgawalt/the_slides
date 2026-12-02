@@ -43,21 +43,21 @@ _SELECT_SLIDE_QUERY = """
 
 
 COLLECTION_URLS = {
-    "AFSC 35mm presentation slides": "https://www.sambiddle.com/afsc",
-    "Alaskan Air Command": "https://www.sambiddle.com/aac",
-    "MX Missile": "https://www.sambiddle.com/mx-missile",
-    "NORAD 35mm presentation slides": "https://www.sambiddle.com/norad",
-    "ORGANIZATION FOR NATIONAL SECURITY": "https://www.sambiddle.com/organization-for-national-security-vd037",
-    "SERIES 78, AERO SPACE DEFENSE COMMAND BOX 1 OF 2 V-0092": "https://www.sambiddle.com/series-78-aero-space-defense-command-box-1-of-2-v-0092",
-    "SOVIET MILITARY CAPABILITIES S-100-18-85 BOX 1 OF 2": "https://www.sambiddle.com/soviet-military-capabilities-s-100-18-85-box-1-of-2",
-    "US Navy 35mm presentation slides": "https://www.sambiddle.com/us-navy",
-    "V-0073 TACTICAL AIR COMMAND 1978 BX 1 of 2": "https://www.sambiddle.com/v-0073-tactical-air-command-1978-bx-1-of-2",
-    "Untitled Slide Box 1": "https://www.sambiddle.com/new-page",
-    "Air Force Communications Command": "https://www.sambiddle.com/afcc",
-    "Military Airlift Command": "https://www.sambiddle.com/mac",
-    "MATHER NAV TRAINING S--1124 Bx 1 of 2": "https://www.sambiddle.com/mather-nav",
-    "Untitled Slide Box 2": "https://www.sambiddle.com/unlabeled-box-2",
-    "SOVIET MILITARY CAPABILITIES S-100-18-85 BOX 2 OF 2": "https://www.sambiddle.com/soviet-military-capabilities-s-100-18-85-box-2-of-2"
+    "AFSC 35mm presentation slides": "https://archive.org/details/79-22",
+    "Alaskan Air Command": "https://archive.org/details/78-21",
+    "MX Missile": "https://archive.org/details/07_20230706_20230706",
+    "NORAD 35mm presentation slides": "https://archive.org/details/78-75_202306",
+    "ORGANIZATION FOR NATIONAL SECURITY": "https://archive.org/details/sva-37-33",
+    "SERIES 78, AERO SPACE DEFENSE COMMAND BOX 1 OF 2 V-0092": "https://archive.org/details/sva-78-38",
+    "SOVIET MILITARY CAPABILITIES S-100-18-85 BOX 1 OF 2": "https://archive.org/details/s-100-18-85-33_202307",
+    "US Navy 35mm presentation slides": "https://archive.org/details/11-corrected",
+    "V-0073 TACTICAL AIR COMMAND 1978 BX 1 of 2": "https://archive.org/details/21_20230715",
+    "Untitled Slide Box 1": "https://archive.org/details/79-29",
+    "Air Force Communications Command": "https://archive.org/details/91-04",
+    "Military Airlift Command": "https://archive.org/details/75-14",
+    "MATHER NAV TRAINING S--1124 Bx 1 of 2": "https://archive.org/details/13_20241113_202411",
+    "Untitled Slide Box 2": "https://archive.org/details/42-v-0073-42",
+    "SOVIET MILITARY CAPABILITIES S-100-18-85 BOX 2 OF 2": "https://archive.org/details/5-100-18-85-54"
 }
 
 
@@ -126,7 +126,7 @@ def post_image(slide: Slide, db_hash: str, login: bsky_lib.BSkyLogin):
         )
     )
     builder.add_segment(
-        bsky_lib.HyperlinkSegment(text="gallery", url=collection_url)
+        bsky_lib.HyperlinkSegment(text="archive", url=collection_url)
     )
     builder.add_segment(bsky_lib.PlainTextSegment("]"))
     builder.add_jpeg(
