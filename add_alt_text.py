@@ -82,8 +82,22 @@ def bulk_slides_update(db_filename: str, alt_text_csv_filename: str):
 
   conn = sqlite3.connect(db_filename)
   cur = conn.cursor()
-  for rowid_num, alt_text in rows:
-    AltTextUpdater(rowid=rowid_num, alt_text=alt_text).execute(cur)
+  cur.execute('''
+    SELECT rowid, alt_text FROM slides WHERE LENGTH(alt_text) > 0
+  ''')
+  existing_alts = {
+    rowid: alt for (rowid, alt) in cur.fetchall()
+  }
+  for rowid, alt_text in rows:
+    update = True
+    if rowid in existing_alts:
+      print(f'\nAbout to overwrite alt text for id:{rowid}\n')
+      print(f'Old text:\n{existing_alts[rowid]}\n')
+      print(f'New text:\n{alt_text}')
+      proceed = input('Proceed [y/n]? ')
+      update = (proceed.strip() == 'y')
+    if update:
+      AltTextUpdater(rowid=rowid, alt_text=alt_text).execute(cur)
   conn.commit()  
   conn.close()
 
